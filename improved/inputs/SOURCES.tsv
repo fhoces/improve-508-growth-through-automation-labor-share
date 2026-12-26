@@ -1,0 +1,4 @@
+file	address	date	sha256	note
+frey_osborne_2013.pdf	https://www.oxfordmartin.ox.ac.uk/downloads/academic/The_Future_of_Employment.pdf	2026-12-25	1d0ef561ebef9ececda63403a40860aa172be953fe2b050d27de8987c9e852fc	working paper of 17 September 2013, table of 702 occupations
+national_M2016_dl.xlsx	https://www.bls.gov/oes/special-requests/oesm16nat.zip	2026-12-25	6b5fccf8713c56dc9d93176906c73598511250f0eca93a11bfc38614a315ab3a	May 2016 national table, inside the zip file; downloaded by a person in a browser, the site refuses scripts
+oesm16st.zip	https://www.bls.gov/oes/special-requests/oesm16st.zip	2026-12-10	a53bd9c45786b5f7a8e253a71b3e71ba5a76768ac265de5cf52d351b050e27c5	May 2016 state file, only for a variant; may be absent; downloaded by a person in a browser

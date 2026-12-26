@@ -1,0 +1,9 @@
+choice	taken	place in the paper	weight for the main number
+Version of the paper	November 2026, 68 pages	title page	the working paper of 2022 has no estimate from automation scores
+Scores	702 printed scores of Frey and Osborne, from the public working paper of 2013; equal to those of the article of 2017	Section 5.1 cites the article	none
+Employment	national table of May 2016 of the Bureau of Labor Statistics	Appendix A.2, p. A-26 and A-27	put together from the state file it gives 0.6606
+18 codes that the 2016 table does not have	13 codes take the sum of their successors, 4 groups keep the broader row, 1 is left out; the list is ours (code/concordance.tsv)	p. A-27 gives these numbers and not the list	without these 17 occupations 0.6299
+Special education teachers, all other (25-2059)	counted with teachers and instructors, all other (25-3999)	not named	without them 0.66270 in place of 0.66289
+Drift g, growth nu, horizon T	8 percent, 1.5 percent, 20 years, as printed	p. 34	g = 7 percent gives 0.6232; T = 10 gives 0.4085
+Search for the best xi	grid of 400 points between 0.01 and 0.4, then a bounded search	not stated	none: one peak
+Draws of the resampling	numpy generator with the printed seed; the paper does not name the software	p. A-27 gives the seed	none; only the spread: 0.0313 with the function "integers" (main run), 0.0293 as printed with the function "multinomial" (diagnostic after the result)

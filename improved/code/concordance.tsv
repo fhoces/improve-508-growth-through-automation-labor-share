@@ -1,0 +1,19 @@
+historical_code	kind	parts_2016	basis
+29-1060	group	29-106*	The broader row exists in 2016 and holds all physician and surgeon specialties, 29-1061 to 29-1069.
+29-1111	hybrid	29-1141 29-1151 29-1161 29-1171	The registered nurses of the 2000 classification included nurse anesthetists, midwives and practitioners, which became separate in 2010.
+25-3999	hybrid	25-2059 25-3097 25-3098	The old residual was split in 2010 when special education teachers, all other, became separate, and the employment table later divided the rest into substitute teachers and others.
+25-1000	group	25-1*	The minor-group row exists in 2016 and holds all postsecondary teachers.
+29-9799	hybrid	29-9092 29-9099	Genetic counselors were split off from this residual in 2010.
+39-4831	hybrid	11-9061 39-4031	The funeral directors of 2000 were divided in 2010 into funeral service managers and morticians, undertakers and funeral directors.
+15-1179	hybrid	15-1122 15-1134 15-1143	The three new computer occupations of 2010 named in the title came from the same old codes and were published together.
+15-1799	hybrid	15-1199	The residual computer occupation of 2010, with the three new occupations already in 15-1179.
+29-2037	hybrid	29-2034 29-2035	Magnetic resonance imaging technologists were split off from radiologic technologists and technicians in 2010.
+13-1078	hybrid	13-1071 13-1075	Human resources specialists and labor relations specialists were formed in 2010 from the old employment specialists and the old residual.
+29-2799	hybrid	29-2057 29-2092 29-2099	Ophthalmic medical technicians and hearing aid specialists were split off from this residual in 2010.
+49-9799	hybrid	49-9081 49-9099	Wind turbine service technicians were split off from this residual in 2010.
+31-9799	hybrid	31-9097 31-9099	Phlebotomists were split off from this residual in 2010.
+15-1150	group	15-115*	The broader row exists in 2016 and holds user support and network support specialists.
+47-4799	hybrid	47-2231 47-4099	Solar photovoltaic installers were split off from this residual in 2010.
+45-3021	excluded		The 2016 table has no employment for hunters and trappers, as the study says.
+45-2090	group	45-209*	The broader row exists in 2016 and holds the four detailed agricultural worker occupations.
+51-9399	hybrid	51-3099 51-9199	Food processing workers, all other, were split off from this residual in 2010.

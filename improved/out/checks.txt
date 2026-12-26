@@ -1,0 +1,52 @@
+passed MAIN  labor share alpha, g = 8 percent (p. 34)                       ours 0.66289                      paper 0.663
+passed MAIN2 xi (p. 34)                                                     ours 0.18453                      paper 0.1845
+passed count rows of the score table, distinct scores                       ours 702, 182                     paper 702, 182
+passed count lowest and highest score                                       ours 0.0028, 0.99                 paper 0.0028, 0.99
+passed count occupations with employment                                    ours 701                          paper 701
+passed count jobs in these occupations                                      ours 135,694,540 (+0.000 percent) paper 135,694,540 (within 0.05 percent)
+       note  codes without a number in the BLS table: none; codes used twice: none
+passed other sigma                                                          ours 0.54738                      paper 0.547
+passed other phi                                                            ours 0.36870                      paper 0.369
+passed other zeta                                                           ours 0.33711                      paper 0.337
+passed other decline of the frontier, percent a year                        ours 2.9496                       paper 2.95
+passed other TFP growth, percent a year (0.337 x 0.0295)                    ours 0.9943                       paper 0.994
+passed other share of jobs with a score below 0.3, data                     ours 31.120                       paper 31.1
+passed other share of jobs with a score below 0.3, model                    ours 26.169                       paper 26.2
+passed other share of jobs with a score 0.3 to 0.7, data                    ours 20.153                       paper 20.2
+passed other share of jobs with a score 0.3 to 0.7, model                   ours 26.430                       paper 26.4
+passed other share of jobs with a score 0.7 and more, data                  ours 48.727                       paper 48.7
+passed other share of jobs with a score 0.7 and more, model                 ours 47.401                       paper 47.4
+passed other largest distance between the two distributions                 ours 0.10694                      paper 0.1069
+passed other labor shares of 0.57 and 0.65 are reached at g, percent        ours 5.948, 7.650                 paper 5.95, 7.65
+passed other peaks of the likelihood on the grid                            ours 1                            paper 1
+passed other second route, inverse Gaussian distribution of scipy: xi       ours 0.184529                     paper same as the first, 0.184530
+passed other spread of xi over 1,000 draws                                  ours 0.01586                      paper 0.0149 (within 0.003)
+passed other Table A1, g = 4: zeta, alpha                                   ours 0.5823, 0.4177               paper 0.582, 0.418
+FAILED other Table A1, g = 4: spread, range (own draws)                     ours 0.0541, 0.2968 to 0.5046     paper 0.051, 0.307 to 0.503
+passed other Table A1, g = 5: zeta, alpha                                   ours 0.4927, 0.5073               paper 0.493, 0.507
+passed other Table A1, g = 5: spread, range (own draws)                     ours 0.0458, 0.4050 to 0.5808     paper 0.043, 0.413 to 0.580
+passed other Table A1, g = 6: zeta, alpha                                   ours 0.4270, 0.5730               paper 0.427, 0.573
+passed other Table A1, g = 6: spread, range (own draws)                     ours 0.0397, 0.4843 to 0.6367     paper 0.037, 0.492 to 0.636
+passed other Table A1, g = 7: zeta, alpha                                   ours 0.3768, 0.6232               paper 0.377, 0.623
+passed other Table A1, g = 7: spread, range (own draws)                     ours 0.0350, 0.5450 to 0.6794     paper 0.033, 0.551 to 0.679
+passed other Table A1, g = 8: zeta, alpha                                   ours 0.3371, 0.6629               paper 0.337, 0.663
+passed other Table A1, g = 8: spread, range (own draws)                     ours 0.0313, 0.5929 to 0.7132     paper 0.029, 0.599 to 0.712
+
+TESTS THAT MUST MISS 0.663
+passed T1 equal weights                                   0.6896
+passed T2 T = 10                                          0.4085
+passed T3 only the end point, no first passage            0.5281
+passed T4 g = 7 percent                                   0.6232
+passed T5 scores given to other occupations at random     0.6995
+passed T6 scores replaced by 1 - score                    0.7288
+
+VARIANTS
+employment put together from the state file (first form of choice C1): alpha 0.6606, xi 0.18569, jobs 133,910,351
+only the 684 occupations whose code did not change: alpha 0.6299, xi 0.20078
+the first list of codes, without special education teachers, all other (25-2059): alpha 0.66270, xi 0.18462, jobs 135,654,350
+DIAGNOSTIC, made after the result: with the printed seed, and the number of times each occupation is drawn taken from numpy's multinomial function, the spread of xi is 0.0149 (paper 0.0149)
+           Table A1, g = 4: spread, range  ours 0.0506, 0.3069 to 0.5033   paper 0.051, 0.307 to 0.503
+           Table A1, g = 5: spread, range  ours 0.0428, 0.4135 to 0.5797   paper 0.043, 0.413 to 0.580
+           Table A1, g = 6: spread, range  ours 0.0371, 0.4917 to 0.6357   paper 0.037, 0.492 to 0.636
+           Table A1, g = 7: spread, range  ours 0.0327, 0.5515 to 0.6786   paper 0.033, 0.551 to 0.679
+           Table A1, g = 8: spread, range  ours 0.0293, 0.5987 to 0.7124   paper 0.029, 0.599 to 0.712

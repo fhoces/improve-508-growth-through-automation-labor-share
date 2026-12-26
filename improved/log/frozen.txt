@@ -1,0 +1,66 @@
+FROZEN BEFORE ANY ESTIMATE WAS COMPUTED. Study 508, version of November 2026 (68 pages).
+Fri Dec 25 12:43:43 PST 2026
+
+MAIN NUMBER. The labor share alpha-hat = 0.663 at g = 8%, nu = 1.5%, T = 20 (Section 5.2, page 34; Table A1, page A-27; four digits 0.6629 on page A-28).
+It is a result about automation: one parameter xi is estimated on the automation scores of 701 occupations and mapped to the labor share.
+MATCH RULE. alpha must round to the three printed digits (0.663). The usual band of 4 percent is too wide: it would pass other weights. The reason: alpha moves little with xi.
+Companion number: xi-hat = 0.1845 (page 34), reported beside it, four digits.
+
+ESTIMATOR (Section 5.1, equations 27 to 33; Appendix A.2, equations A.20 to A.23). All stated by the paper.
+ a = nu + xi^2/2. H(z;xi) = Phi((aT - z)/(xi sqrt T)) + exp(2 a z/xi^2) Phi((-aT - z)/(xi sqrt T)).
+ z(p;xi) solves H = p. log f = -z - log(-H_z). H_z by equation A.21.
+ xi-hat maximizes the sum over occupations of w_j log f(p_j;xi), w_j = employment share, over 0 < xi < sqrt(2g) = 0.4.
+ zeta = (nu + xi^2/2)/(g + nu), alpha = 1 - zeta, sigma = xi/zeta, phi*g = nu(1-zeta)/zeta, phi = that/g.
+
+INPUTS.
+ 1 Scores: the printed appendix of Frey and Osborne, 702 rows, read by script from their public working paper of 17 September 2013
+   (https://www.oxfordmartin.ox.ac.uk/downloads/academic/The_Future_of_Employment.pdf). The paper cites the article of 2017. Codes and scores of all 702 rows were compared with
+   a text copy of the article: no difference. Published numbers of another study that this one starts from, as printed.
+ 2 Employment: May 2016 OEWS of the BLS. The paper uses the national file. We do not have it: bls.gov refuses scripts. We have the state file of the same release (oesm16st.zip,
+   https://www.bls.gov/oes/special-requests/oesm16st.zip, downloaded in a browser on 10 December 2026).
+
+CHOICES.
+ C1 National employment of an occupation from the state file. The file prints for each state cell the employment e (rounded to 10) and the location quotient LQ (two decimals), which is
+    (e / state total) / (E / N), with E the national employment of the occupation and N the national total. So each published cell bounds E:
+    E in [ (e-5)/S * N/(LQ+0.005), (e+5)/S * N/(LQ-0.005) ]. E-hat = the midpoint of the intersection of these intervals over all published cells of the 50 states and DC.
+    N = sum of the 51 state totals. Lower end not below 0; a cell with LQ <= 0.005 gives no upper bound. Guam, Puerto Rico and the Virgin Islands are left out.
+    Seen before freezing: no intersection is empty for the 842 codes, and for the 256 codes published in all 51 places the plain sum lies in the interval (within 100 jobs).
+    Why not the plain sum of states: 1,373 cells are suppressed in the whole file, so the sum misses jobs. The plain sum is run as a variant.
+ C2 An occupation with no published cell (only Prosthodontists, 29-1024) gets employment 0 and stays among the 701. Variants: 1,000 and 5,000 jobs.
+ C3 18 codes of the score table are not in the 2016 file. The paper says 13 historical categories go to the sum of their successors, 4 broader groups are kept, and Hunters and Trappers
+    is excluded. The paper does not print the lists. Ours are in code/concordance.tsv: 13 hybrid codes, 4 groups (15-1150, 25-1000, 29-1060, 45-2090), 1 excluded.
+    Basis: the titles and definitions of the SOC of 2010, and the codes that disappear between the state files of 2010 and 2012 with similar employment. The printed total of
+    135,694,540 jobs checks them. It will be computed after this note. If it fails the mapping stays as it is and the gap is reported.
+ C4 nu = 1.5%, g = 8%, T = 20 as printed. They are the study's calibration choices, not computed again. (nu rests on the series COMPRNFB; a check of it is not made.)
+ C5 Search: grid of 400 points in log xi from 0.01 to 0.4, then a bounded Brent search between the neighbours of the best point (tolerance 1e-10). H is inverted by bisection.
+ C6 Resampling: 1,000 draws of 701 rows with replacement, numpy default_rng(20261110), rows in the order of the score table. The paper gives the seed and not the software,
+    so these draws are not the authors' draws. SD = ddof 1, range = percentiles 2.5 and 97.5 (linear). Prosthodontists can be drawn with weight 0.
+ C7 Distance between CDFs: the largest absolute gap, both sides of each jump. Shares in [0,0.3), [0.3,0.7), [0.7,1].
+
+OTHER CHECKS (targets printed in the paper): 702 rows, 182 distinct scores, 0.0028 to 0.99; 701 occupations; total jobs within 0.05 percent; Table A1 (zeta, alpha three digits for 5 values
+of g; SD within 0.003; ends of the range within 0.010); shares 31.1/20.2/48.7 and 26.2/26.4/47.4 (one decimal); distance 0.1069; sigma 0.547, phi 0.369, phi g 2.95%, TFP 0.994%;
+band [0.57,0.65] crossed at g 5.95% and 7.65%; single peak of the likelihood; inverse-Gaussian route gives the same estimate.
+
+TESTS THAT MUST MISS THE MAIN NUMBER (alpha must not round to 0.663): T1 equal weights; T2 T = 10; T3 first-passage formula without its second term's density (normal end-point probability
+only); T4 g = 7%; T5 the scores given to other occupations at random (seed 1); T6 scores replaced by 1 - p. A test that does not miss is reported as such.
+
+ALREADY SEEN: every printed target above. No estimate, no total of the 701 occupations.
+
+ADDED Fri Dec 25 16:35:20 PST 2026, before any estimate and before any total was computed.
+ The national table of May 2016 (national_M2016_dl.xlsx in oesm16nat.zip, https://www.bls.gov/oes/special-requests/oesm16nat.zip) came through a person's browser this afternoon. It is the file that the paper uses, so it
+ replaces the state file as input 2. C1 changes: employment of an occupation = TOT_EMP of the row with OCC_GROUP "detailed" (or the broader row, for the 4 groups of C3) of the national table. C2 falls away when 29-1024 has a number.
+ The estimate from the state file (C1 as first written) is run as a variant. Nothing else changes.
+
+ADDED Fri Dec 25 16:37:50 PST 2026, after the first run. The first run gave alpha 0.6570 and 134,124,340 jobs with 700 occupations. The program read the rows "detailed" and "broad" of the BLS table, and one of the four groups of C3,
+ postsecondary teachers (25-1000), is a row marked "minor" there, so it entered with no jobs. The missing jobs, 1,570,200, are that row. The program now reads it. No choice above was changed.
+
+CORRECTION Fri Dec 25 16:39:02 PST 2026 of the addition just above. The row 25-1000 holds 1,530,010 jobs, not 1,570,200. The 1,570,200 was the whole gap to the printed total. After the row is read, 40,190 jobs (0.03 percent) are still missing against
+ the printed 135,694,540. That is inside the limit of 0.05 percent set above for this total. The mapping stays as it is, as C3 says.
+
+ADDED BY THE SECOND CHECK, 25 December 2026, after the results. The state files of 2010 and 2012 named in C3 as a help for the list of codes were copies from a web archive, because the site of the BLS refuses scripts. They have been
+ set aside since. No program reads them, and the second check did not use them. The list was not changed.
+
+ADDED Fri Dec 25 17:16:27 PST 2026, after the second check. The list of codes was drawn up a second time, because copies from a web archive had helped with the first one and the rules of this work do not allow them. A new agent got only the titles of the 18
+ old codes, the rows of the national table of May 2016, and what the paper says about the list. It saw no archive file, no earlier list, no number of jobs to reach and no estimate. Its list equals the first one in 17 of 18 entries and adds 25-2059
+ to 25-3999 (its only entry marked "not sure"). It replaces the first list in the main run: labor share 0.66289 (before 0.66270), parameter 0.18453 (0.18462), jobs 135,694,540 (135,654,350). The printed total was already known to us
+ when the list was replaced, and not to the agent that drew it up.
