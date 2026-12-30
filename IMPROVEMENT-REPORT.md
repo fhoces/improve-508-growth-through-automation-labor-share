@@ -5,8 +5,8 @@
 | Study | Understanding Growth Through Automation: The Neoclassical Perspective |
 | Authors | Lukasz A. Drozd, Mathieu Taschereau-Dumouchel and Marina M. Tavares, 2022, revised 2026 |
 | Version used | Version of November 2026, 68 pages, https://www.lukasz-drozd.com/uploads/4/3/1/8/43183209/paper-paper.pdf . Page numbers are the printed ones |
-| Census score before | 4 of 7: code not published |
-| Census score after | 6 of 7: code written by the census project runs from public files and gives the main number; the automation scores are those that another study published, and two rates are taken as printed; mark "our code" |
+| Census score before | 3 of 6: code not published |
+| Census score after | 5 of 6: code written by the census project runs from public files and gives the main number; the automation scores are those that another study published, and two rates are taken as printed; mark "our code" |
 | Date | 25 December 2026 |
 | Done by | Claude Opus 5.6 (search, code, checks, report, and a second check by a separate agent), under the census project's improvement protocol |
 | Cost | 3.34 dollars at API list prices: 1.19 for the searches, the code and its checks and 2.15 for the second check and this repository |
